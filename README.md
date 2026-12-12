@@ -58,6 +58,8 @@ Ejemplos: «¿Qué tareas atrasadas tengo?», «¿Qué tengo programado para ma�
 
 **[Descargar el atajo «Enviar programadas de Things» desde iCloud](https://www.icloud.com/shortcuts/2532201f851b48b9b9ef0051602b12ce)**
 
+Descarga alternativa: **[archivo .shortcut alojado en GitHub](./Enviar%20programadas%20de%20Things%20plantilla%20.shortcut?raw=true)**. Abre el archivo en Atajos y revisa la configuración del correo antes de ejecutarlo.
+
 1. Añade el atajo a tu iPhone o iPad con Things 3 instalado.
 2. En la pregunta de importación, introduce tu propia dirección de correo electrónico como destinatario. Antes de ejecutar, revisa también la cuenta remitente y las demás acciones. Conserva el asunto `Things 3 | Programadas`.
 3. Ejecuta una prueba y comprueba que recibes el JSON adjunto. Si usas iCloud Mail, crea una carpeta llamada `Programadas de Things` y organiza allí los mensajes del atajo.
