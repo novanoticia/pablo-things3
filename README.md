@@ -3,7 +3,7 @@
 [![Versión en main](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnovanoticia%2Fpablo-things3%2Fmain%2Fplugin.json&query=%24.version&prefix=v&label=Versi%C3%B3n%20en%20main&color=blue)](https://github.com/novanoticia/pablo-things3/blob/main/plugin.json)
 [![Última versión publicada](https://img.shields.io/github/v/release/novanoticia/pablo-things3?display_name=tag&label=%C3%9Altima%20versi%C3%B3n%20publicada&color=green)](https://github.com/novanoticia/pablo-things3/releases/latest)
 
-Plugin para **crear, listar y completar** tareas en **Things 3** desde Claude Code y Cowork, usando AppleScript.
+Plugin para **crear, listar y completar** tareas en **Things 3** desde Claude Code y Cowork mediante AppleScript, y para consultar exportaciones diarias desde ChatGPT sin acceso al Mac.
 
 **En esta página:** [En 3 pasos](#en-3-pasos) · [Instalación](#instalación) · [Qué hace](#qué-hace) · [Cómo usarlo](#cómo-usarlo) · [Campos disponibles](#campos-disponibles) · [Requisitos](#requisitos) · [Limitaciones](#limitaciones-conocidas)
 
@@ -48,6 +48,12 @@ Comprime la **raíz del repositorio** —donde están `plugin.json`, `.claude-pl
 /reload-plugins
 ```
 
+## Consultar desde ChatGPT (sin Mac)
+
+Importa la carpeta `skills/things3` como habilidad en un cliente que admita ese formato (para ChatGPT, usar el ZIP de la habilidad cuando la cuenta permita instalarla). Conecta iCloud Mail si está disponible o adjunta el JSON de «Enviar programadas de Things». La habilidad descubre la carpeta `Programadas de Things`, busca el asunto `Things 3 | Programadas`, descarga y valida la exportación más reciente; no depende de AppleScript para leer.
+
+Ejemplos: «¿Qué tareas atrasadas tengo?», «¿Qué tengo programado para mañana?», «¿Qué plazos vencen esta semana?». Distingue inicio y plazo, conserva ID y enlace, e indica fecha y antigüedad de los datos. No confunde una instantánea con sincronización en vivo. El formato observado y las reglas están en [exportaciones.md](skills/things3/references/exportaciones.md). El lector Python es opcional; requiere Python 3.9+ y datos de zona horaria Europe/Madrid.
+
 ## Qué hace
 
 **Crear tareas**
@@ -60,12 +66,13 @@ Comprime la **raíz del repositorio** —donde están `plugin.json`, `.claude-pl
 **Listar tareas**
 
 - De un área, de un proyecto o de Hoy (*Today*)
-- Si no dices de dónde, primero te enseña tus áreas para que elijas
+- En modo local, si no dices de dónde, primero te enseña tus áreas para que elijas
+- En modo remoto, consulta las tareas de la exportación y distingue atrasadas, hoy, futuras y sin fecha; no presupone cobertura de todas las listas
 
 **Completar tareas**
 
 - Por nombre (completo o parcial) o por su posición en una lista recién mostrada («la primera»)
-- Busca las candidatas y **pide confirmación antes de marcar** ninguna como hecha
+- Busca las candidatas por ID y **pide confirmación antes de marcar** ninguna como hecha; verifica el ID y estado en el Mac antes de cambiarlo
 
 ## Cómo usarlo
 
@@ -109,8 +116,8 @@ ejecuta `/reload-plugins`.
 > conformante, pero para *crear tareas de verdad* el cliente tiene que poder ejecutar
 > `osascript` en el mismo Mac donde está Things 3. Con esa capacidad funciona; sin ella
 > el skill sigue siendo útil —entrega el AppleScript listo para pegar en Terminal— pero
-> no actúa por sí mismo. Está declarado en el campo `compatibility`, que es donde la
-> especificación de Agent Skills manda poner los requisitos de entorno.
+> no actúa por sí mismo en operaciones de escritura. Para consultas remotas, puede
+> usar un conector de correo con acceso a adjuntos o un archivo aportado por el usuario.
 >
 > Deliberadamente no lleva una lista de qué productos pueden y no pueden: las
 > capacidades de cada cliente cambian y una lista así envejece mal. Si no sabes si el
@@ -119,7 +126,8 @@ ejecuta `/reload-plugins`.
 
 ## Requisitos
 
-- **Things 3** instalado en el Mac
+- Para consulta remota: exportación JSON legible, conector de correo o archivo adjunto.
+- Para operaciones en vivo: **Things 3** instalado en el Mac
 - **Control your Mac** (conector de Cowork) para ejecutar `osascript` automáticamente
   - Si no está disponible, el plugin entrega el script para ejecutarlo manualmente en Terminal
 
@@ -127,3 +135,5 @@ ejecuta `/reload-plugins`.
 
 - Things 3 no soporta recordatorios (`remind me at`) vía AppleScript en versiones recientes — no se usa
 - Los nombres de área/proyecto deben existir previamente en Things 3
+
+- La consulta remota es de solo lectura y puede contener datos antiguos; no permite crear ni completar tareas. Los enlaces requieren un dispositivo con Things y soporte del esquema `things:///`.

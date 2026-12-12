@@ -1,6 +1,6 @@
 ---
 name: things3
-description: Gestiona tareas en Things 3. Crea, lista y completa tareas mediante AppleScript. Recoge datos del usuario, interpreta fechas en lenguaje natural y ejecuta el script vía osascript.
+description: Gestiona tareas en Things 3. Crea, lista y completa tareas mediante AppleScript; consulta también las exportaciones diarias desde ChatGPT sin Mac. Recoge datos del usuario, interpreta fechas en lenguaje natural y ejecuta el script vía osascript.
 ---
 
 # Comando /things3
@@ -13,17 +13,17 @@ Cuando el usuario invoque este comando, detecta la intención (crear, listar o c
 3. Interpreta las fechas en lenguaje natural y conviértelas a formato AppleScript `date "dd/MM/yyyy"`
 4. Construye el AppleScript con solo los campos proporcionados
 5. Ejecuta con el conector Control your Mac → osascript; si no está disponible, genera el script completo con valores reales (nunca con `...`) para ejecución manual en Terminal
-6. Confirma brevemente qué se ha creado (título, destino, fechas, etiquetas)
+6. Confirma únicamente tras ejecución verificada (título, destino, fechas, etiquetas, ID y enlace); si entregas un script, indica que no se ha ejecutado.
 
 **Para listar tareas:**
-1. Si el usuario no especifica ámbito, ejecuta primero el script de listar áreas y presenta las opciones
-2. Ejecuta el script correspondiente al ámbito indicado
-3. Presenta las tareas de forma clara, agrupando por proyecto si hay muchas
+1. Desde ChatGPT, consulta la exportación diaria más reciente según la sección D de la habilidad; valida el adjunto completo, fecha, ID y recuento. No ejecutes AppleScript en la nube.
+2. Con acceso al Mac y consulta en vivo, conserva el flujo B: si no se especifica ámbito, lista primero las áreas.
+3. Presenta tareas con ID, enlace, fuente y antigüedad; separa atrasadas, hoy y futuras. No confundir fecha de inicio y plazo.
 
 **Para completar una tarea:**
-1. Busca las candidatas con el script de búsqueda global antes de ejecutar nada
-2. Presenta los resultados y pide confirmación explícita
-3. Solo tras confirmar, ejecuta el script de marcar como completada
-4. Confirma qué tarea se ha completado
+1. Identifica candidatas con ID único, usando datos en vivo o exportación según acceso.
+2. Presenta resultados y pide confirmación explícita del ID seleccionado.
+3. Solo en el Mac autorizado, verifica la tarea por ID y su estado abierto; ejecuta el flujo C. Sin Mac, ofrece abrir Things o un script manual; no afirmar que se ha completado.
+4. Confirma únicamente tras verificar el estado actualizado en Things.
 
 Consulta el skill `things3` para las plantillas AppleScript completas y los errores a evitar.

@@ -1,7 +1,7 @@
 {
   "name": "pablo-things3",
-  "version": "0.2.0",
-  "description": "Gestiona tareas en Things 3 mediante AppleScript: crea, lista y completa tareas. Consulta pendientes por área o proyecto, y marca como hechas directamente.",
+  "version": "0.3.0",
+  "description": "Crea, lista y completa tareas de Things 3 mediante AppleScript. Consulta desde ChatGPT exportaciones diarias de solo lectura, con ID, enlaces, fechas y antigüedad.",
   "author": {
     "name": "Pablo"
   },

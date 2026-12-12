@@ -1,6 +1,6 @@
 {
   "name": "pablo-things3",
-  "description": "Plugin para gestionar tareas en Things 3 desde Claude Code y Cowork.",
+  "description": "Plugin para gestionar Things 3 en el Mac y consultar exportaciones desde ChatGPT.",
   "owner": {
     "name": "Pablo",
     "url": "https://github.com/novanoticia"
@@ -9,8 +9,8 @@
     {
       "name": "pablo-things3",
       "source": "./",
-      "description": "Gestiona tareas en Things 3 mediante AppleScript: crea, lista y completa tareas. Consulta pendientes por área o proyecto, y marca como hechas directamente.",
-      "version": "0.2.0",
+      "description": "Crea, lista y completa tareas de Things 3 mediante AppleScript. Consulta desde ChatGPT exportaciones diarias de solo lectura, con ID, enlaces, fechas y antigüedad.",
+      "version": "0.3.0",
       "homepage": "https://github.com/novanoticia/pablo-things3",
       "category": "productivity",
       "keywords": [
