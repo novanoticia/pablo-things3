@@ -5,7 +5,7 @@
 
 Plugin para **crear, listar y completar** tareas en **Things 3** desde Claude Code y Cowork mediante AppleScript, y para consultar exportaciones diarias desde ChatGPT sin acceso al Mac.
 
-**En esta página:** [En 3 pasos](#en-3-pasos) · [Instalación](#instalación) · [Qué hace](#qué-hace) · [Cómo usarlo](#cómo-usarlo) · [Campos disponibles](#campos-disponibles) · [Requisitos](#requisitos) · [Limitaciones](#limitaciones-conocidas)
+**En esta página:** [En 3 pasos](#en-3-pasos) · [Instalación](#instalación) · [ChatGPT y atajo de Apple](#consultar-desde-chatgpt-sin-mac) · [Qué hace](#qué-hace) · [Cómo usarlo](#cómo-usarlo) · [Campos disponibles](#campos-disponibles) · [Requisitos](#requisitos) · [Limitaciones](#limitaciones-conocidas)
 
 ## En 3 pasos
 
@@ -53,6 +53,18 @@ Comprime la **raíz del repositorio** —donde están `plugin.json`, `.claude-pl
 Importa la carpeta `skills/things3` como habilidad en un cliente que admita ese formato (para ChatGPT, usar el ZIP de la habilidad cuando la cuenta permita instalarla). Conecta iCloud Mail si está disponible o adjunta el JSON de «Enviar programadas de Things». La habilidad descubre la carpeta `Programadas de Things`, busca el asunto `Things 3 | Programadas`, descarga y valida la exportación más reciente; no depende de AppleScript para leer.
 
 Ejemplos: «¿Qué tareas atrasadas tengo?», «¿Qué tengo programado para mañana?», «¿Qué plazos vencen esta semana?». Distingue inicio y plazo, conserva ID y enlace, e indica fecha y antigüedad de los datos. No confunde una instantánea con sincronización en vivo. El formato observado y las reglas están en [exportaciones.md](skills/things3/references/exportaciones.md). El lector Python es opcional; requiere Python 3.9+ y datos de zona horaria Europe/Madrid.
+
+### Instalar y configurar el atajo de Apple
+
+**[Descargar el atajo «Enviar programadas de Things» desde iCloud](https://www.icloud.com/shortcuts/2532201f851b48b9b9ef0051602b12ce)**
+
+1. Añade el atajo a tu iPhone o iPad con Things 3 instalado.
+2. En la pregunta de importación, introduce tu propia dirección de correo electrónico como destinatario. Antes de ejecutar, revisa también la cuenta remitente y las demás acciones. Conserva el asunto `Things 3 | Programadas`.
+3. Ejecuta una prueba y comprueba que recibes el JSON adjunto. Si usas iCloud Mail, crea una carpeta llamada `Programadas de Things` y organiza allí los mensajes del atajo.
+4. Si quieres una exportación diaria, configura una automatización personal en Atajos (por ejemplo, a las 21:00) que ejecute el atajo sin intervención cuando el sistema lo permita.
+5. Conecta iCloud Mail a ChatGPT o adjunta el JSON manualmente y consulta tus tareas con la habilidad.
+
+El enlace instala el atajo, no la automatización diaria. **Privacidad:** comprueba que el destinatario sea tu propia dirección; las exportaciones pueden contener notas y otros datos personales. La consulta remota es de solo lectura y no requiere acceso al Mac.
 
 ## Qué hace
 
