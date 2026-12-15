@@ -1,6 +1,6 @@
 {
   "name": "pablo-things3",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Crea, lista y completa tareas de Things 3 mediante AppleScript. Consulta desde ChatGPT exportaciones diarias de solo lectura, con ID, enlaces, fechas y antigüedad.",
   "author": {
     "name": "Pablo"
