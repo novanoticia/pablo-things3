@@ -45,7 +45,8 @@ class TestIdiomas(unittest.TestCase):
         for idioma in IDIOMAS:
             with self.subTest(idioma):
                 self.assertIn(f'idioma={idioma} fuente=SKILL.md fuente-sha256={huella} ',
-                              leer(I18N / f'{idioma}.md').splitlines()[0])
+                              leer(I18N / f'{idioma}.md').splitlines()[0],
+                              f'revisa la traducción y pon fuente-sha256={huella}')
 
     def test_mismos_textos_y_originales_literales(self):
         original = leer(SKILL)
@@ -76,6 +77,10 @@ class TestAppleScript(unittest.TestCase):
     def test_las_listas_internas_se_piden_por_id(self):
         # list "Today" falla si Things no está en inglés.
         self.assertNotRegex(leer(SKILL), r'\blist "')
+
+    def test_las_fechas_no_dependen_de_la_region(self):
+        for bloque in re.findall(r'```applescript\n(.*?)```', leer(SKILL), re.S):
+            self.assertNotRegex(bloque, r'\bdate "')
 
 
 class TestEnlaces(unittest.TestCase):

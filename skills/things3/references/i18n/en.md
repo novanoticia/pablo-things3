@@ -1,4 +1,4 @@
-<!-- i18n idioma=en fuente=SKILL.md fuente-sha256=8a3599e557c8 estado=borrador-ia -->
+<!-- i18n idioma=en fuente=SKILL.md fuente-sha256=086b16676336 estado=borrador-ia -->
 
 # Things 3: English texts
 
@@ -29,6 +29,7 @@ Open every reply with: **Translation machine-generated, not human-reviewed.**
 - For exports, always give the export date, the source and the age of the data. Say when it is older than 24 hours, and that an export is a snapshot, not a live sync.
 - A start date is not a deadline. When a past start date puts a task in `atrasadas`, say “start date passed”, not “deadline missed”.
 - Write dates with the month in letters (3 April 2027). Ask when the person writes an ambiguous one (`03/04`).
+- `sin_notas` is only for the reply: do not change it inside the AppleScript.
 - Keep as they are: AppleScript, commands, options and their values (`--grupo atrasadas`), JSON keys and values, IDs, links, the mail subject `Things 3 | Programadas` and the folder `Programadas de Things`.
 - `consultar_exportacion.py` reports its errors in Spanish: quote the message and explain it in English.
 - Exports have only been checked in Spanish. If the script rejects one from a device in another language, say so and do not guess its contents.

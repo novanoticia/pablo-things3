@@ -10,7 +10,7 @@ Cuando el usuario invoque este comando, detecta la intención (crear, listar o c
 **Para crear una tarea:**
 1. Presenta el formulario de recogida de datos (título, notas, fecha de inicio, deadline, etiquetas, área/proyecto)
 2. Espera la respuesta completa del usuario
-3. Interpreta las fechas en lenguaje natural y conviértelas a formato AppleScript `date "dd/MM/yyyy"`
+3. Interpreta las fechas en lenguaje natural y conviértelas en fechas AppleScript creadas por componentes (paso A2 del skill)
 4. Construye el AppleScript con solo los campos proporcionados
 5. Ejecuta con el conector Control your Mac → osascript; si no está disponible, genera el script completo con valores reales (nunca con `...`) para ejecución manual en Terminal
 6. Confirma únicamente tras ejecución verificada (título, destino, fechas, etiquetas, ID y enlace); si entregas un script, indica que no se ha ejecutado.
@@ -27,7 +27,7 @@ Cuando el usuario invoque este comando, detecta la intención (crear, listar o c
 4. Confirma únicamente tras verificar el estado actualizado en Things.
 
 <!-- i18n:inicio -->
-Si la primera línea lleva `idioma=xx`, aplica antes de nada el apartado «Idioma» del skill `things3`. Sin esa marca, nada cambia.
+Si la primera línea lleva `idioma=xx`, aplica antes de nada el apartado «Idioma» del skill `things3`. Sin esa marca, el idioma no cambia.
 <!-- i18n:fin -->
 
 Consulta el skill `things3` para las plantillas AppleScript completas y los errores a evitar.

@@ -120,7 +120,7 @@ Por defecto, todo sigue en español. Para cambiar el idioma de las respuestas, e
 - **English:** add `idioma=en` to the first line of your message. Machine translation, not human-reviewed.
 - **Français :** ajoute `idioma=fr` à la première ligne de ton message. Traduction automatique, non révisée par une personne.
 
-No se traducen el AppleScript, los comandos, los ID, los enlaces, el JSON ni el contenido de tus tareas. Los errores del lector Python salen en español y el asistente los explica. Las exportaciones solo se han comprobado en español. Para añadir un idioma, copia `skills/things3/references/i18n/en.md`, tradúcelo, añade su código al apartado «Idioma» de `SKILL.md` y a esta tabla, y pasa las pruebas.
+No se traducen el AppleScript, los comandos, los ID, los enlaces, el JSON ni el contenido de tus tareas. Los errores del lector Python salen en español y el asistente los explica. Las exportaciones solo se han comprobado en español. Para añadir un idioma, copia `skills/things3/references/i18n/en.md`, tradúcelo, añade su código al apartado «Idioma» de `SKILL.md` y a esta tabla, inclúyelo en `IDIOMAS` de `tests/test_repo.py` y pasa las pruebas. Si cambias `SKILL.md`, revisa las traducciones y actualiza su `fuente-sha256`; la prueba indica el valor esperado.
 
 ## Campos disponibles
 
