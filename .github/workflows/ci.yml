@@ -14,8 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # 3.9 es la versión mínima que declara el README.
-          - { os: ubuntu-latest, python: '3.9' }
+          # 3.9 es la versión mínima que declara el README; ubuntu-latest ya no la ofrece.
+          - { os: ubuntu-24.04, python: '3.9' }
           - { os: ubuntu-latest, python: '3.13' }
           - { os: macos-latest, python: '3.13' }
     runs-on: ${{ matrix.os }}
