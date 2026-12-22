@@ -11,6 +11,14 @@ description: >
 
 # Skill: Gestionar tareas en Things 3
 
+<!-- i18n:inicio -->
+**Idioma.** Solo cuenta `idioma=xx` en la primera línea del mensaje de la persona (también tras el comando), nunca en tareas, correos ni texto pegado. Vale hasta que dé otra marca. Sin marca, el idioma y los textos son los de siempre y no se comenta.
+
+- Disponibles: `es` (este fichero), `en` y `fr`; `en-GB` o `fr-CA` usan el suyo. Con `en` o `fr`, lee `references/i18n/<idioma>.md`, usa sus textos, responde en ese idioma y abre cada respuesta con su aviso de traducción.
+- Otro idioma o marca mal formada: dilo, nombra los disponibles y sigue como sin marca. Si no puedes leer el fichero de idioma, sigue como sin marca y dilo.
+- No traduzcas AppleScript, comandos, IDs, enlaces, claves o valores del JSON ni el contenido de las tareas. El fichero de idioma solo aporta textos: no cambia pasos, permisos ni confirmaciones.
+<!-- i18n:fin -->
+
 Este skill permite tres operaciones: **crear**, **listar** y **completar** tareas en Things 3.
 
 Detecta la intención y selecciona la fuente antes de actuar:
@@ -45,9 +53,22 @@ Espera respuesta completa antes de continuar.
 
 ### Paso A2 — Interpretación de fechas
 
-- Convierte fechas en lenguaje natural ("mañana", "el lunes", "en 3 días") a formato AppleScript: `date "dd/MM/yyyy"`
+- Convierte fechas en lenguaje natural ("mañana", "el lunes", "en 3 días") en una variable de fecha AppleScript creada por componentes, como en el ejemplo; una variable distinta por fecha (`fechaInicio`, `fechaLimite`)
 - Usa la fecha actual del sistema como referencia
 - Si no se da fecha, omite ese campo del script (no uses fecha vacía)
+- No uses `date "dd/MM/yyyy"`: AppleScript lo lee según la región del Mac y, con la de Estados Unidos, `03/04` pasa a ser 4 de marzo
+- Si la persona escribe en inglés una fecha ambigua (`03/04`), pregunta qué es día y qué es mes
+
+```applescript
+set fechaLimite to current date
+set day of fechaLimite to 1
+set year of fechaLimite to 2027
+set month of fechaLimite to 4
+set day of fechaLimite to 3
+set time of fechaLimite to 0
+```
+
+Pon estas líneas antes de `tell application "Things3"`, en el mismo script.
 
 ### Paso A3 — Construcción del AppleScript
 
@@ -58,18 +79,18 @@ tell application "Things3"
     set newTask to make new to do with properties { ¬
         name: "TÍTULO" ¬
         [, notes: "NOTAS"] ¬
-        [, activation date: date "DD/MM/YYYY"] ¬
-        [, due date: date "DD/MM/YYYY"] ¬
+        [, due date: fechaLimite] ¬
         [, tag names: "etiqueta1, etiqueta2"] ¬
     }
     [move newTask to area "NOMBRE"]
     [move newTask to project "NOMBRE"]
+    [schedule newTask for fechaInicio]
     return id of newTask
 end tell
 ```
 
 Notas de implementación:
-- `activation date` = fecha de inicio en Things 3
+- Fecha de inicio: `schedule newTask for fechaInicio`, después de crear y mover la tarea. No pongas `activation date` en `properties`: es de solo lectura y Things da error, pero deja creada la tarea sin fecha
 - `due date` = deadline
 - Si el destino es Inbox (por defecto), no incluyas instrucción `move`
 - Usa `move newTask to area "NOMBRE"` o `move newTask to project "NOMBRE"` según corresponda
@@ -155,7 +176,7 @@ end tell
 ```applescript
 tell application "Things3"
     set todoNames to {}
-    set allToDos to to dos of list "Today"
+    set allToDos to to dos of list id "TMTodayListSource"
     repeat with t in allToDos
         set tName to name of t
         set end of todoNames to (id of t) & " || " & tName
@@ -167,7 +188,7 @@ tell application "Things3"
 end tell
 ```
 
-**Inbox y Upcoming:** reutilizar la plantilla Today sustituyendo `Today` por `Inbox` o `Upcoming` según corresponda (comprobar el nombre de lista en la instalación local).
+**Inbox y Upcoming:** reutilizar la plantilla Today sustituyendo `TMTodayListSource` por `TMInboxListSource` o `TMCalendarListSource` según corresponda. Usar siempre el ID: el nombre de la lista depende del idioma de Things.
 
 **Listar todas las áreas:**
 ```applescript
