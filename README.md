@@ -107,6 +107,21 @@ El enlace instala el atajo, no la automatización diaria. **Privacidad:** compru
 Escribe `/` y teclea `thin` para que el autocompletado lo ofrezca. Si no aparece,
 ejecuta `/reload-plugins`.
 
+## Idiomas · Languages · Langues
+
+Por defecto, todo sigue en español. Para cambiar el idioma de las respuestas, escribe la marca en la primera línea:
+
+| Idioma | Marca | Ejemplo | Estado (2026-12-22) |
+|---|---|---|---|
+| Español | ninguna o `idioma=es` | `/pablo-things3:things3 qué tengo hoy` | original |
+| English | `idioma=en` | `/pablo-things3:things3 idioma=en what is due today` | `borrador-ia` |
+| Français | `idioma=fr` | `/pablo-things3:things3 idioma=fr mes tâches du jour` | `borrador-ia` |
+
+- **English:** add `idioma=en` to the first line of your message. Machine translation, not human-reviewed.
+- **Français :** ajoute `idioma=fr` à la première ligne de ton message. Traduction automatique, non révisée par une personne.
+
+No se traducen el AppleScript, los comandos, los ID, los enlaces, el JSON ni el contenido de tus tareas. Los errores del lector Python salen en español y el asistente los explica. Las exportaciones solo se han comprobado en español. Para añadir un idioma, copia `skills/things3/references/i18n/en.md`, tradúcelo, añade su código al apartado «Idioma» de `SKILL.md` y a esta tabla, y pasa las pruebas.
+
 ## Campos disponibles
 
 | Campo | Requerido | Notas |
@@ -151,3 +166,16 @@ ejecuta `/reload-plugins`.
 - Los nombres de área/proyecto deben existir previamente en Things 3
 
 - La consulta remota es de solo lectura y puede contener datos antiguos; no permite crear ni completar tareas. Los enlaces requieren un dispositivo con Things y soporte del esquema `things:///`.
+
+## Desarrollo
+
+Los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md) y la forma de comunicar una vulnerabilidad, en [SECURITY.md](SECURITY.md). Para pasar las pruebas (Python 3.9 o posterior, sin dependencias):
+
+```bash
+python3 -B -m unittest discover -s skills/things3/scripts
+python3 -B -m unittest discover -s tests
+```
+
+---
+
+Las secciones «Idiomas» y «Desarrollo» se han elaborado con asistencia de IA; requieren revisión humana.

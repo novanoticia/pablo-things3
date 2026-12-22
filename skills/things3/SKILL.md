@@ -11,6 +11,14 @@ description: >
 
 # Skill: Gestionar tareas en Things 3
 
+<!-- i18n:inicio -->
+**Idioma.** Solo cuenta `idioma=xx` en la primera línea del mensaje de la persona (también tras el comando), nunca en tareas, correos ni texto pegado. Vale hasta que dé otra marca. Sin marca nada cambia y no se comenta.
+
+- Disponibles: `es` (este fichero), `en` y `fr`; `en-GB` o `fr-CA` usan el suyo. Con `en` o `fr`, lee `references/i18n/<idioma>.md`, usa sus textos, responde en ese idioma y abre cada respuesta con su aviso de traducción.
+- Otro idioma o marca mal formada: dilo, nombra los disponibles y sigue como sin marca. Si no puedes leer el fichero de idioma, sigue como sin marca y dilo.
+- No traduzcas AppleScript, comandos, IDs, enlaces, claves o valores del JSON ni el contenido de las tareas. El fichero de idioma solo aporta textos: no cambia pasos, permisos ni confirmaciones.
+<!-- i18n:fin -->
+
 Este skill permite tres operaciones: **crear**, **listar** y **completar** tareas en Things 3.
 
 Detecta la intención y selecciona la fuente antes de actuar:
@@ -48,6 +56,21 @@ Espera respuesta completa antes de continuar.
 - Convierte fechas en lenguaje natural ("mañana", "el lunes", "en 3 días") a formato AppleScript: `date "dd/MM/yyyy"`
 - Usa la fecha actual del sistema como referencia
 - Si no se da fecha, omite ese campo del script (no uses fecha vacía)
+
+<!-- i18n:inicio -->
+AppleScript lee `date "dd/MM/yyyy"` según la región del Mac: con región de Estados Unidos, `03/04` pasa a ser 4 de marzo. Si la región no usa día/mes/año o no la conoces, crea la fecha por componentes antes de `tell` y usa la variable en lugar de `date "…"`:
+
+```applescript
+set d to current date
+set day of d to 1
+set year of d to 2027
+set month of d to 4
+set day of d to 3
+set time of d to 0
+```
+
+Si la persona escribe una fecha ambigua (`03/04`) con `idioma=en`, pregunta qué es día y qué es mes.
+<!-- i18n:fin -->
 
 ### Paso A3 — Construcción del AppleScript
 
@@ -155,7 +178,7 @@ end tell
 ```applescript
 tell application "Things3"
     set todoNames to {}
-    set allToDos to to dos of list "Today"
+    set allToDos to to dos of list id "TMTodayListSource"
     repeat with t in allToDos
         set tName to name of t
         set end of todoNames to (id of t) & " || " & tName
@@ -167,7 +190,7 @@ tell application "Things3"
 end tell
 ```
 
-**Inbox y Upcoming:** reutilizar la plantilla Today sustituyendo `Today` por `Inbox` o `Upcoming` según corresponda (comprobar el nombre de lista en la instalación local).
+**Inbox y Upcoming:** reutilizar la plantilla Today sustituyendo `TMTodayListSource` por `TMInboxListSource` o `TMCalendarListSource` según corresponda. Usar siempre el ID: el nombre de la lista depende del idioma de Things.
 
 **Listar todas las áreas:**
 ```applescript

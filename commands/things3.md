@@ -26,4 +26,8 @@ Cuando el usuario invoque este comando, detecta la intención (crear, listar o c
 3. Solo en el Mac autorizado, verifica la tarea por ID y su estado abierto; ejecuta el flujo C. Sin Mac, ofrece abrir Things o un script manual; no afirmar que se ha completado.
 4. Confirma únicamente tras verificar el estado actualizado en Things.
 
+<!-- i18n:inicio -->
+Si la primera línea lleva `idioma=xx`, aplica antes de nada el apartado «Idioma» del skill `things3`. Sin esa marca, nada cambia.
+<!-- i18n:fin -->
+
 Consulta el skill `things3` para las plantillas AppleScript completas y los errores a evitar.
