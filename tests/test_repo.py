@@ -82,6 +82,12 @@ class TestAppleScript(unittest.TestCase):
         for bloque in re.findall(r'```applescript\n(.*?)```', leer(SKILL), re.S):
             self.assertNotRegex(bloque, r'\bdate "')
 
+    def test_la_fecha_de_inicio_usa_schedule(self):
+        # activation date es de solo lectura en Things.
+        bloques = ''.join(re.findall(r'```applescript\n(.*?)```', leer(SKILL), re.S))
+        self.assertNotIn('activation date', bloques)
+        self.assertIn('schedule newTask for fechaInicio', bloques)
+
 
 class TestEnlaces(unittest.TestCase):
     def test_los_enlaces_relativos_existen(self):

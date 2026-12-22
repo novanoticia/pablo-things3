@@ -1,4 +1,4 @@
-<!-- i18n idioma=en fuente=SKILL.md fuente-sha256=086b16676336 estado=borrador-ia -->
+<!-- i18n idioma=en fuente=SKILL.md fuente-sha256=a3c8c1fb22df estado=borrador-ia -->
 
 # Things 3: English texts
 

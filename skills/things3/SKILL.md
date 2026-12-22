@@ -79,18 +79,18 @@ tell application "Things3"
     set newTask to make new to do with properties { ¬
         name: "TÍTULO" ¬
         [, notes: "NOTAS"] ¬
-        [, activation date: fechaInicio] ¬
         [, due date: fechaLimite] ¬
         [, tag names: "etiqueta1, etiqueta2"] ¬
     }
     [move newTask to area "NOMBRE"]
     [move newTask to project "NOMBRE"]
+    [schedule newTask for fechaInicio]
     return id of newTask
 end tell
 ```
 
 Notas de implementación:
-- `activation date` = fecha de inicio en Things 3
+- Fecha de inicio: `schedule newTask for fechaInicio`, después de crear y mover la tarea. No pongas `activation date` en `properties`: es de solo lectura y Things da error, pero deja creada la tarea sin fecha
 - `due date` = deadline
 - Si el destino es Inbox (por defecto), no incluyas instrucción `move`
 - Usa `move newTask to area "NOMBRE"` o `move newTask to project "NOMBRE"` según corresponda

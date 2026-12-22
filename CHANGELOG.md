@@ -11,11 +11,11 @@
 
 - Las listas Hoy, Bandeja de entrada y Programadas se piden por su ID interno. `list "Today"` da error cuando Things está en español.
 - Las fechas se crean por componentes. Con la región de Estados Unidos, `date "03/04/2027"` se leía como 4 de marzo.
+- La fecha de inicio se asigna con `schedule`. Antes se usaba `activation date`, que es de solo lectura: Things daba error y dejaba la tarea creada sin fecha.
 
 ### Limitaciones
 
-- Las dos correcciones se aplican también sin marca de idioma.
-- Pendiente: la plantilla de creación asigna `activation date`, que el diccionario AppleScript de Things declara de solo lectura. Es anterior a estos cambios y no se ha probado aquí.
+- Estas correcciones se aplican también sin marca de idioma.
 - La `description` del skill no cambia, así que sus frases de activación siguen solo en español.
 - Los errores del lector de exportaciones siguen en español, y solo se han comprobado exportaciones en español.
 - No se han ejecutado escenarios de comportamiento con un modelo en inglés ni en francés.
