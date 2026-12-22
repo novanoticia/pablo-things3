@@ -1,6 +1,6 @@
 # Registro de cambios
 
-## Sin publicar
+## 0.4.0 — 2026-12-22
 
 ### Añadido
 
